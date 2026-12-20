@@ -45,11 +45,6 @@ jobs:
       - name: Test vergelijkingslogica
         if: steps.gate.outputs.run == 'true'
         run: npm test
-      - name: Installeer browser
-        if: steps.gate.outputs.run == 'true'
-        run: |
-          npm install --no-audit --no-fund --ignore-scripts
-          npx playwright install --with-deps chromium
       - name: Lees KNSB-bronnen
         id: source
         if: steps.gate.outputs.run == 'true'
@@ -91,7 +86,7 @@ jobs:
   deploy:
     if: needs.monitor.outputs.publish == 'true'
     needs: monitor
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
