@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Actuele deelnemersstatus en wijzigingshistorie van de mannen bij het OK NK Allround & Sprint 2026.">
+  <title>NK Mannen · Deelnemersmonitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ice-line"></div>
+  <header class="hero">
+    <div class="hero__inner">
+      <div>
+        <p class="eyebrow">OK NK ALLROUND &amp; SPRINT · THIALF</p>
+        <h1>Mannen<br><span>deelnemersmonitor</span></h1>
+        <p class="intro">Actuele bevestigingen, openstaande inschrijvingen, afmeldingen en iedere wijziging in één wedstrijdtechnisch overzicht.</p>
+      </div>
+      <div class="hero__meta">
+        <div class="live" id="monitorState"><span></span> NULMETING</div>
+        <p id="checkedAt"></p>
+        <p id="deadline"></p>
+        <p id="lastAttempt"></p>
+        <p id="monitorMessage" role="status"></p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="summary" aria-label="Samenvatting">
+      <article class="scorecard scorecard--confirmed">
+        <span class="scorecard__label">Bevestigd</span>
+        <strong id="confirmedCount">0</strong>
+        <small id="confirmedSplit">inclusief reserves</small>
+      </article>
+      <article class="scorecard scorecard--pending">
+        <span class="scorecard__label">Onbevestigd</span>
+        <strong id="pendingCount">0</strong>
+        <small id="pendingSplit">actie vóór sluiting</small>
+      </article>
+      <article class="scorecard scorecard--withdrawn">
+        <span class="scorecard__label">Afgemeld</span>
+        <strong id="withdrawnCount">0</strong>
+        <small id="withdrawnSplit">geregistreerd op de bronlijst</small>
+      </article>
+      <article class="scorecard scorecard--changes">
+        <span class="scorecard__label">Wijzigingen</span>
+        <strong id="changeCount">0</strong>
+        <small>sinds de eerste meting</small>
+      </article>
+    </section>
+
+    <section class="workspace">
+      <div class="toolbar">
+        <div class="segment" role="group" aria-label="Onderdeel">
+          <button class="segment__button is-active" data-event="all">Alles</button>
+          <button class="segment__button" data-event="allround">Allround</button>
+          <button class="segment__button" data-event="sprint">Sprint</button>
+        </div>
+        <label class="search">
+          <span>Zoeken</span>
+          <input id="searchInput" type="search" placeholder="Naam, nummer of vereniging">
+        </label>
+      </div>
+
+      <div class="statusfilters" role="group" aria-label="Statusfilter">
+        <button class="filter is-active" data-status="all">Alle statussen</button>
+        <button class="filter" data-status="confirmed"><i class="dot dot--confirmed"></i> Bevestigd</button>
+        <button class="filter" data-status="pending"><i class="dot dot--pending"></i> Onbevestigd</button>
+        <button class="filter" data-status="withdrawn"><i class="dot dot--withdrawn"></i> Afgemeld</button>
+        <label class="reserve-toggle"><input id="reservesOnly" type="checkbox"> Alleen reserves</label>
+      </div>
+
+      <div class="table-shell">
+        <table>
+          <thead>
+            <tr><th>Nr.</th><th>Deelnemer</th><th>Onderdeel</th><th>Status</th><th>Positie</th><th>Vereniging</th></tr>
+          </thead>
+          <tbody id="participantRows"></tbody>
+        </table>
+        <div id="emptyState" class="empty" hidden>Geen deelnemers gevonden met deze filters.</div>
+      </div>
+      <p class="resultline"><span id="resultCount"></span> deelnemers getoond</p>
+    </section>
+
+    <section class="changes-section">
+      <div class="section-heading">
+        <div><p class="eyebrow eyebrow--dark">LOGBOEK</p><h2>Wijzigingen</h2></div>
+        <p>Nieuwe inschrijvingen, statuswisselingen, afmeldingen en wijzigingen in reserveposities. Tijdstip = moment van detectie; nieuwste eerst.</p>
+      </div>
+      <div id="changeLog" class="timeline"></div>
+    </section>
+
+    <section class="sources">
+      <div><p class="eyebrow eyebrow--dark">BRONNEN</p><h2>Officiële inschrijflijsten</h2></div>
+      <div class="source-links">
+        <a id="allroundSource" target="_blank" rel="noreferrer">Mannen Allround</a>
+        <a id="sprintSource" target="_blank" rel="noreferrer">Mannen Sprint</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>NK Mannen Deelnemersmonitor</span><span>Niet de officiële startlijst · Sportity en KNSB blijven leidend</span></footer>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
