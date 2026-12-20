@@ -3,7 +3,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
 import {EVENTS,applySuccess,applyFailure} from './model.mjs';
-import {parseTables,extractTables} from './parse.mjs';
+import {parseApi} from './api.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const dataFile=path.join(root,'public/data.js');
 const diagnostics=path.join(root,'diagnostics');
@@ -14,34 +14,16 @@ const data=context.window.NK_DATA;
 const writeAtomic=async(file,content)=>{await fs.writeFile(file+'.tmp',content);await fs.rename(file+'.tmp',file);};
 const saveData=d=>writeAtomic(dataFile,`window.NK_DATA = ${JSON.stringify(d,null,2)};\n`);
 await fs.mkdir(diagnostics,{recursive:true});
-let browser;
 async function readEvent(event,attempt){
-  const page=await browser.newPage({locale:'nl-NL',viewport:{width:1440,height:1000}});
-  const prefix=path.join(diagnostics,`${event}-${attempt}`);
-  const responses=[];
-  page.on('response',r=>{if(['xhr','fetch'].includes(r.request().resourceType())){const u=new URL(r.url());responses.push({url:u.origin+u.pathname,status:r.status()});}});
-  try{
-    const response=await page.goto(data.sources[event],{waitUntil:'domcontentloaded',timeout:45000});
-    if(!response?.ok())throw Error(`HTTP ${response?.status()??'onbekend'}`);
-    await page.waitForFunction(()=>[...document.querySelectorAll('table')].some(t=>t.rows.length>3),{},{timeout:25000});
-    await page.waitForTimeout(1500);
-    const extracted=await page.evaluate(extractTables);
-    await fs.writeFile(prefix+'.json',JSON.stringify(extracted,null,2));
-    if(extracted.pagination.length)throw Error(`Paginering of meer laden gedetecteerd: ${extracted.pagination.join(', ')}`);
-    const rows=parseTables(extracted.tables,event,data.participants.filter(p=>p.event===event));
-    if(probe)await page.screenshot({path:prefix+'.png',fullPage:true});
-    return rows;
-  }catch(error){
-    await page.screenshot({path:prefix+'.png',fullPage:true,timeout:5000}).catch(()=>{});
-    await fs.writeFile(prefix+'.txt',`${error.message}\n\n${await page.locator('body').innerText({timeout:3000}).catch(()=> '')}`);
-    throw Error(`${event}: ${error.message}`);
-  }finally{
-    await fs.writeFile(prefix+'-requests.json',JSON.stringify(responses,null,2));
-    await page.close();
-  }
+  const id=data.sources[event].match(/wedstrijd\/([a-f0-9-]+)\//i)?.[1];
+  if(!id)throw Error('Ongeldige wedstrijd-ID');
+  const response=await fetch(`https://inschrijven.schaatsen.nl/api/competitions/${id}/competitors`,{headers:{accept:'application/json'},signal:AbortSignal.timeout(20000)});
+  if(!response.ok)throw Error(`${event}: HTTP ${response.status}`);
+  const raw=await response.json();
+  await fs.writeFile(path.join(diagnostics,`${event}-${attempt}.json`),JSON.stringify(raw,null,2));
+  return parseApi(raw,event,data.participants.filter(p=>p.event===event));
 }
 try{
-  const {chromium}=await import('playwright');browser=await chromium.launch({headless:true});
   // Two independent pages per event; no data is committed if either source fails.
   const result=await Promise.allSettled(EVENTS.map(async event=>{
     const a=await readEvent(event,1);const b=await readEvent(event,2);
@@ -66,4 +48,4 @@ try{
   await fs.writeFile(path.join(diagnostics,'error.txt'),error.stack??String(error));
   if(!probe)await saveData(applyFailure(data,at,error.message));
   process.exitCode=1;
-}finally{await browser?.close();}
+}
