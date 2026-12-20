@@ -1,0 +1,20 @@
+name: Test automatische planning
+
+on:
+  schedule:
+    - cron: '2-57/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Controleer automatische trigger
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          echo "Trigger: $EVENT"
+          TZ=Europe/Amsterdam date
