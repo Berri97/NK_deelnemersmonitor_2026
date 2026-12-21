@@ -1,5 +1,5 @@
 window.NK_DATA = {
-  "checkedAt": "2026-12-21T12:33:02.116Z",
+  "checkedAt": "2026-12-21T14:13:57.034Z",
   "deadline": "2026-12-22T20:00:00+01:00",
   "sources": {
     "allround": "https://inschrijven.schaatsen.nl/#/wedstrijd/3b13cea7-60ce-4671-8df2-281db73d723f/deelnemers",
@@ -344,7 +344,7 @@ window.NK_DATA = {
       "category": "HN4",
       "reserve": null,
       "club": "IJsvereniging Groningen",
-      "status": "pending"
+      "status": "confirmed"
     },
     {
       "id": "d2ee7a2e-4e2c-4c0e-8f40-5c7c68ac7a49",
@@ -364,7 +364,7 @@ window.NK_DATA = {
       "category": "HN3",
       "reserve": null,
       "club": "Ferwerter iisclub",
-      "status": "pending"
+      "status": "confirmed"
     },
     {
       "id": "e4da5096-6b6e-4810-8164-9d7750f105de",
@@ -622,10 +622,66 @@ window.NK_DATA = {
         "club": "Schaats- en Skeelerclub DNIJ Apeldoorn",
         "status": "confirmed"
       }
+    },
+    {
+      "at": "2026-12-21T14:13:57.034Z",
+      "type": "status",
+      "event": "sprint",
+      "title": "Jenning de Boo · Deelname bevestigd",
+      "detail": "Onbevestigd → Bevestigd",
+      "participant": "Jenning de Boo",
+      "before": {
+        "id": "227b1884-8276-40f0-85c1-c488ab427625",
+        "event": "sprint",
+        "number": 154,
+        "name": "Jenning de Boo",
+        "category": "HN4",
+        "reserve": null,
+        "club": "IJsvereniging Groningen",
+        "status": "pending"
+      },
+      "after": {
+        "id": "227b1884-8276-40f0-85c1-c488ab427625",
+        "event": "sprint",
+        "number": 154,
+        "name": "Jenning de Boo",
+        "category": "HN4",
+        "reserve": null,
+        "club": "IJsvereniging Groningen",
+        "status": "confirmed"
+      }
+    },
+    {
+      "at": "2026-12-21T14:13:57.034Z",
+      "type": "status",
+      "event": "sprint",
+      "title": "Johan Talsma · Deelname bevestigd",
+      "detail": "Onbevestigd → Bevestigd",
+      "participant": "Johan Talsma",
+      "before": {
+        "id": "4e391c3a-1523-444d-a04a-360bd8b4ae34",
+        "event": "sprint",
+        "number": 176,
+        "name": "Johan Talsma",
+        "category": "HN3",
+        "reserve": null,
+        "club": "Ferwerter iisclub",
+        "status": "pending"
+      },
+      "after": {
+        "id": "4e391c3a-1523-444d-a04a-360bd8b4ae34",
+        "event": "sprint",
+        "number": 176,
+        "name": "Johan Talsma",
+        "category": "HN3",
+        "reserve": null,
+        "club": "Ferwerter iisclub",
+        "status": "confirmed"
+      }
     }
   ],
   "monitor": {
-    "lastAttempt": "2026-12-21T12:33:02.116Z",
+    "lastAttempt": "2026-12-21T14:13:57.034Z",
     "status": "ok",
     "message": "Beide bronlijsten tweemaal gelijk uitgelezen.",
     "intervalMinutes": 5
