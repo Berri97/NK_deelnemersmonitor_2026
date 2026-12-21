@@ -1,5 +1,5 @@
 window.NK_DATA = {
-  "checkedAt": "2026-12-21T14:42:03.296Z",
+  "checkedAt": "2026-12-21T17:01:19.476Z",
   "deadline": "2026-12-22T20:00:00+01:00",
   "sources": {
     "allround": "https://inschrijven.schaatsen.nl/#/wedstrijd/3b13cea7-60ce-4671-8df2-281db73d723f/deelnemers",
@@ -94,7 +94,7 @@ window.NK_DATA = {
       "category": "HN4",
       "reserve": null,
       "club": "Hardrijders Club Heerenveen",
-      "status": "pending"
+      "status": "confirmed"
     },
     {
       "id": "c91d79bc-6110-437b-aef1-8d8c9cf66e65",
@@ -678,10 +678,38 @@ window.NK_DATA = {
         "club": "Ferwerter iisclub",
         "status": "confirmed"
       }
+    },
+    {
+      "at": "2026-12-21T17:01:19.476Z",
+      "type": "status",
+      "event": "allround",
+      "title": "Jasper Krommenhoek · Deelname bevestigd",
+      "detail": "Onbevestigd → Bevestigd",
+      "participant": "Jasper Krommenhoek",
+      "before": {
+        "id": "909d290a-6194-405e-8dff-09419a0d6d44",
+        "event": "allround",
+        "number": 63,
+        "name": "Jasper Krommenhoek",
+        "category": "HN4",
+        "reserve": null,
+        "club": "Hardrijders Club Heerenveen",
+        "status": "pending"
+      },
+      "after": {
+        "id": "909d290a-6194-405e-8dff-09419a0d6d44",
+        "event": "allround",
+        "number": 63,
+        "name": "Jasper Krommenhoek",
+        "category": "HN4",
+        "reserve": null,
+        "club": "Hardrijders Club Heerenveen",
+        "status": "confirmed"
+      }
     }
   ],
   "monitor": {
-    "lastAttempt": "2026-12-21T14:42:03.296Z",
+    "lastAttempt": "2026-12-21T17:01:19.476Z",
     "status": "ok",
     "message": "Beide bronlijsten tweemaal gelijk uitgelezen.",
     "intervalMinutes": 5
