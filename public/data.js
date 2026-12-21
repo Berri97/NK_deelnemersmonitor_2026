@@ -1,5 +1,5 @@
 window.NK_DATA = {
-  "checkedAt": "2026-12-21T09:44:56.466Z",
+  "checkedAt": "2026-12-21T12:33:02.116Z",
   "deadline": "2026-12-22T20:00:00+01:00",
   "sources": {
     "allround": "https://inschrijven.schaatsen.nl/#/wedstrijd/3b13cea7-60ce-4671-8df2-281db73d723f/deelnemers",
@@ -434,7 +434,7 @@ window.NK_DATA = {
       "category": "HSA",
       "reserve": 4,
       "club": "Schaats- en Skeelerclub DNIJ Apeldoorn",
-      "status": "pending"
+      "status": "confirmed"
     },
     {
       "id": "c2723ecb-f8d8-43f3-b49a-309acd6f5552",
@@ -594,10 +594,38 @@ window.NK_DATA = {
       "event": "both",
       "title": "Eerste meting vastgelegd",
       "detail": "Allround: 24 bevestigd, 4 onbevestigd. Sprint: 26 bevestigd, 4 onbevestigd. Nog geen afmeldingen."
+    },
+    {
+      "at": "2026-12-21T12:33:02.116Z",
+      "type": "status",
+      "event": "sprint",
+      "title": "Mika van Essen · Deelname bevestigd",
+      "detail": "Onbevestigd → Bevestigd",
+      "participant": "Mika van Essen",
+      "before": {
+        "id": "eeb4bb88-e850-4a94-ae62-1f048c516bf0",
+        "event": "sprint",
+        "number": 164,
+        "name": "Mika van Essen",
+        "category": "HSA",
+        "reserve": 4,
+        "club": "Schaats- en Skeelerclub DNIJ Apeldoorn",
+        "status": "pending"
+      },
+      "after": {
+        "id": "eeb4bb88-e850-4a94-ae62-1f048c516bf0",
+        "event": "sprint",
+        "number": 164,
+        "name": "Mika van Essen",
+        "category": "HSA",
+        "reserve": 4,
+        "club": "Schaats- en Skeelerclub DNIJ Apeldoorn",
+        "status": "confirmed"
+      }
     }
   ],
   "monitor": {
-    "lastAttempt": "2026-12-21T09:44:56.466Z",
+    "lastAttempt": "2026-12-21T12:33:02.116Z",
     "status": "ok",
     "message": "Beide bronlijsten tweemaal gelijk uitgelezen.",
     "intervalMinutes": 5
