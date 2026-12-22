@@ -81,7 +81,7 @@ export function postDrawStatus(data,key){
   const out=[];
   for(const p of live){
     const before=old.find(q=>same(q,p));
-    if(p.status==='withdrawn'&&before?.status!=='withdrawn')out.push({name:p.name,detail:withdrawalInfo(data,p)?.code==='withdrawn-after-draw'?'Afgemeld na loting (detectie)':'Afgemeld sinds vastgezette meting'});
+    if(p.status==='withdrawn'&&before?.status!=='withdrawn')out.push({name:p.name,detail:withdrawalInfo(data,p)?.decision?'Afgemeld · verwerkt vóór loting (besluit scheidsrechter)':withdrawalInfo(data,p)?.code==='withdrawn-after-draw'?'Afgemeld na loting (detectie)':'Afgemeld sinds vastgezette meting'});
     else if(p.status!=='withdrawn'&&p.reserve===null&&before?.reserve!=null)out.push({name:p.name,detail:'Doorgeschoven vanuit reserve '+before.reserve+' · '+STATUS[p.status]+' · geen nieuwe rankingpositie'});
     else if(!before)out.push({name:p.name,detail:'Nieuw op bronlijst · '+STATUS[p.status]+' · geen nieuwe rankingpositie'});
     else if(before.status!==p.status||before.reserve!==p.reserve)out.push({name:p.name,detail:STATUS[p.status]+' · '+(p.reserve===null?'Deelnemer':'Reserve '+p.reserve)});

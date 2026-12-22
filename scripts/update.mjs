@@ -20,7 +20,7 @@ const saveData=d=>writeAtomic(dataFile,`window.NK_DATA = ${JSON.stringify(d,null
 await fs.mkdir(diagnostics,{recursive:true});
 if(manualStart||manualCorrection){
   const env=process.env;
-  if(!authorizedActor(env.GITHUB_ACTOR,env.GITHUB_TRIGGERING_ACTOR,env.REFEREE_ACTORS))throw Error('Niet bevoegd voor lotingsbesluiten.');
+  if(!authorizedActor(env.GITHUB_ACTOR,env.REFEREE_TRIGGERING_ACTOR,env.REFEREE_ACTORS))throw Error('Niet bevoegd voor lotingsbesluiten.');
   const actor=env.GITHUB_ACTOR;
   const next=manualStart?startDraw(data,{expectedCheckedAt:env.CHECKED_AT,actor}):
     correctWithdrawal(data,{event:env.CORRECTION_EVENT,number:Number(env.CORRECTION_NUMBER),detectedAt:env.DETECTED_AT,
