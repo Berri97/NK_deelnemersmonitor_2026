@@ -1,7 +1,10 @@
+import {withdrawalInfo} from './draw-lock.mjs';
 let data = window.NK_DATA;
 const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const state = { event: 'all', status: 'all', query: '', reservesOnly: false };
-const labels = { confirmed: 'Bevestigd', pending: 'Onbevestigd', withdrawn: 'Afgemeld' };
+const labels = { confirmed: 'Bevestigd', pending: 'Onbevestigd', withdrawn: 'Afgemeld', 'withdrawn-after-draw': 'Afgemeld na loting' };
+const statusCode=p=>withdrawalInfo(data,p)?.code??p.status;
+const afterDraw=p=>statusCode(p)==='withdrawn-after-draw';
 const eventLabels = { allround: 'Allround', sprint: 'Sprint' };
 const fmt = new Intl.DateTimeFormat('nl-NL', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Amsterdam' });
 
@@ -19,6 +22,8 @@ function renderSummary() {
     const rows = data.participants.filter(p => (state.event === 'all' || p.event === state.event) && p.status === status);
     document.querySelector(`#${status}Split`).textContent = `${rows.filter(p=>p.reserve===null).length} deelnemers · ${rows.filter(p=>p.reserve!==null).length} reserves`;
   }
+  const post=data.participants.filter(p=>(state.event==='all'||p.event===state.event)&&afterDraw(p)).length;
+  document.querySelector('#withdrawnAfterDrawCount').textContent=post+' na loting gedetecteerd (inbegrepen)';
   document.querySelector('#changeCount').textContent = Math.max(0, data.changes.filter(x => x.type !== 'snapshot' && (state.event === 'all' || x.event === state.event)).length);
 }
 
@@ -26,7 +31,7 @@ function filteredParticipants() {
   const q = state.query.toLocaleLowerCase('nl');
   return data.participants
     .filter(p => state.event === 'all' || p.event === state.event)
-    .filter(p => state.status === 'all' || p.status === state.status)
+    .filter(p => state.status === 'all' || (state.status==='withdrawn-after-draw'?afterDraw(p):p.status===state.status))
     .filter(p => !state.reservesOnly || p.reserve !== null)
     .filter(p => !q || `${p.number} ${p.name} ${p.club} ${p.category}`.toLocaleLowerCase('nl').includes(q))
     .sort((a,b) => a.event.localeCompare(b.event) || ((a.reserve ?? 0)-(b.reserve ?? 0)) || a.number-b.number);
@@ -34,15 +39,15 @@ function filteredParticipants() {
 
 function renderRows() {
   const rows = filteredParticipants();
-  document.querySelector('#participantRows').innerHTML = rows.map(p => `
-    <tr class="status-${p.status}">
+  document.querySelector('#participantRows').innerHTML = rows.map(p => {const info=withdrawalInfo(data,p),code=info?.code??p.status;return `
+    <tr class="status-${code}">
       <td>${p.number}</td>
       <td>${esc(p.name)}<br><small>${esc(p.category)}</small></td>
       <td><span class="eventtag">${eventLabels[p.event]}</span></td>
-      <td><span class="badge badge--${p.status}"><i class="dot dot--${p.status}"></i>${labels[p.status]}</span></td>
+      <td><span class="badge badge--${code}"><i class="dot dot--${code}"></i>${labels[code]}</span>${code==='withdrawn-after-draw'?`<small class="withdrawal-detection">Gedetecteerd: ${esc(fmt.format(new Date(info.at)))}</small>`:''}</td>
       <td class="reserve">${p.reserve === null ? 'Deelnemer' : `Reserve ${p.reserve}`}</td>
       <td>${esc(p.club)}</td>
-    </tr>`).join('');
+    </tr>`;}).join('');
   document.querySelector('#emptyState').hidden = rows.length > 0;
   document.querySelector('#resultCount').textContent = rows.length;
 }

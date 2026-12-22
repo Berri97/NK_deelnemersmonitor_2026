@@ -1,6 +1,6 @@
 import {RANKINGS} from './rankings-data.mjs';
 import {phase,rankingHistory,exportRows,displayDate,title,STATUS} from './rankings.mjs';
-import {DRAW_MS,drawView,postDrawStatus,postDrawLog} from './draw-lock.mjs';
+import {DRAW_MS,drawView,postDrawStatus,postDrawLog,rankingWithdrawal} from './draw-lock.mjs';
 import {makeXlsx} from './ranking-xlsx.mjs';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=new Intl.DateTimeFormat('nl-NL',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Amsterdam'});
@@ -12,9 +12,9 @@ const nav=document.createElement('a');nav.href='#groepsindeling';nav.className='
 const $=s=>section.querySelector(s);
 let lastGood=null,all=null,lastRef=null,lastKey='',failure=false,mode='';
 const groupNames={participants:'Deelnemers',reserves:'Reserves',withdrawn:'Afgemeld',absent:'Niet op bronlijst'};
-function table(group,rows){
+function table(group,rows,data,locked){
   if(!rows.length&&['withdrawn','absent'].includes(group))return '';
-  return `<h3>${groupNames[group]} <small>(${rows.length})</small></h3>${rows.length?`<div class="ranking-scroll" tabindex="0" aria-label="${groupNames[group]}: tabel, horizontaal scrollbaar"><table class="ranking-table"><thead><tr>${['Pos.','Nr.','Naam','Tijd','Baan','Datum','Status'].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(p=>`<tr class="status-${esc(p.status)}"><td>${group==='participants'?p.rank??'—':group==='reserves'?'R'+p.reserve:'—'}</td><td>${esc(p.number)}</td><td>${esc(p.name)}${p.status==='pending'?' *':''}${p.issue?`<small class="ranking-issue">${esc(p.issue)}</small>`:''}</td><td>${esc(p.time??'—')}</td><td>${esc(p.rink??'—')}</td><td>${esc(displayDate(p.date))}</td><td><span class="badge badge--${esc(p.status)}">${esc(STATUS[p.status])}</span></td></tr>`).join('')}</tbody></table></div>`:'<p>Geen rijders.</p>'}`;
+  return `<h3>${groupNames[group]} <small>(${rows.length})</small></h3>${rows.length?`<div class="ranking-scroll" tabindex="0" aria-label="${groupNames[group]}: tabel, horizontaal scrollbaar"><table class="ranking-table"><thead><tr>${['Pos.','Nr.','Naam','Tijd','Baan','Datum',locked?'Status bij meting / actuele afmelding':'Status'].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(p=>{const info=locked?rankingWithdrawal(data,p):null,after=info?.code==='withdrawn-after-draw';return `<tr class="status-${esc(p.status)}"><td>${group==='participants'?p.rank??'—':group==='reserves'?'R'+p.reserve:'—'}</td><td>${esc(p.number)}</td><td>${esc(p.name)}${p.status==='pending'?' *':''}${p.issue?`<small class="ranking-issue">${esc(p.issue)}</small>`:''}</td><td>${esc(p.time??'—')}</td><td>${esc(p.rink??'—')}</td><td>${esc(displayDate(p.date))}</td><td><span class="badge badge--${esc(p.status)}">${esc(STATUS[p.status])}</span>${after?`<br><span class="badge badge--withdrawn-after-draw">Afgemeld na loting</span><small class="withdrawal-detection">Gedetecteerd: ${esc(fmt.format(new Date(info.at)))}</small>`:''}</td></tr>`;}).join('')}</tbody></table></div>`:'<p>Geen rijders.</p>'}`;
 }
 function render(force=false){
   const data=window.NK_DATA;
@@ -43,12 +43,12 @@ function render(force=false){
       (current.length?'<ul>'+current.map(c=>'<li><strong>'+esc(c.name)+'</strong>: '+esc(c.detail)+'</li>').join('')+'</ul>':'<p>Geen actuele verschillen.</p>')+
       '<details><summary>Detecties vanaf lotingsdeadline</summary>'+
       (log.length?'<ul>'+log.map(c=>'<li>'+esc(fmt.format(new Date(c.at)))+' · '+esc(c.title??c.participant)+' — '+esc(c.detail??'')+'</li>').join('')+'</ul>':'<p>Geen detecties na de deadline.</p>')+
-      '</details><p>Detectietijd is niet noodzakelijk het tijdstip van de wijziging. De tabellen hierboven tonen de status bij de vastgezette meting.</p>';
+      '</details><p>Detectietijd is niet noodzakelijk het tijdstip van de wijziging. De tabellen hierboven tonen de status bij de vastgezette meting, met een afzonderlijk label voor actuele afmeldingen die vanaf de lotingsdeadline zijn gedetecteerd.</p>';
     if(DRAW_MS-Date.parse(lastGood.drawLock.checkedAt)>15*60000)warnings.push('De vastgezette bronmeting is meer dan 15 minuten vóór de loting uitgevoerd; controleer de officiële indeling.');
   }
   const r=all[key],missing=r.participants.filter(x=>!x.time).length;if(missing)warnings.push(`${missing} deelnemer(s) zonder rankingtijd op deze afstand.`);
   $('#rankWarning').textContent=warnings.join(' ');$('#rankWarning').hidden=!warnings.length;
-  $('#rankTables').innerHTML=Object.keys(groupNames).map(g=>table(g,r[g])).join('');
+  $('#rankTables').innerHTML=Object.keys(groupNames).map(g=>table(g,r[g],lastGood,mode==='locked')).join('');
   const hist=mode==='locked'?lastGood.drawLock.history[key]:rankingHistory(lastGood,RANKINGS[key]);$('#rankHistoryBody').innerHTML=hist.length?hist.map(b=>`<article><h4>${fmt.format(new Date(b.at))}</h4><ul>${b.changes.map(c=>`<li><strong>${esc(c.name)}</strong>: ${esc(c.before)} → ${esc(c.after)}</li>`).join('')}</ul></article>`).join(''):'<p>Geen rankingwijzigingen in het beschikbare logboek.</p>';
   $('#rankExport').disabled=false;
 }
