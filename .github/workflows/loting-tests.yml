@@ -2,7 +2,7 @@ name: Lotingsranking tests (geen productie)
 on:
   pull_request:
   push:
-    branches: ['feature/lotingsdeadline-2026']
+    branches: ['feature/lotingsdeadline-2026', 'feature/afmeldstatus-na-loting']
 permissions:
   contents: read
 jobs:
@@ -14,4 +14,4 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
-      - run: node --check public/ranking-view.mjs && node --check scripts/update.mjs
+      - run: node --check public/app.js && node --check public/ranking-view.mjs && node --check scripts/update.mjs

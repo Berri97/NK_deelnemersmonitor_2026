@@ -40,7 +40,7 @@ export function postDrawStatus(data,key){
   const out=[];
   for(const p of live){
     const before=old.find(q=>same(q,p));
-    if(p.status==='withdrawn'&&before?.status!=='withdrawn')out.push({name:p.name,detail:'Afgemeld sinds vastgezette meting'});
+    if(p.status==='withdrawn'&&before?.status!=='withdrawn')out.push({name:p.name,detail:withdrawalInfo(data,p)?.code==='withdrawn-after-draw'?'Afgemeld na loting (detectie)':'Afgemeld sinds vastgezette meting'});
     else if(p.status!=='withdrawn'&&p.reserve===null&&before?.reserve!=null)out.push({name:p.name,detail:'Doorgeschoven vanuit reserve '+before.reserve+' · '+STATUS[p.status]+' · geen nieuwe rankingpositie'});
     else if(!before)out.push({name:p.name,detail:'Nieuw op bronlijst · '+STATUS[p.status]+' · geen nieuwe rankingpositie'});
     else if(before.status!==p.status||before.reserve!==p.reserve)out.push({name:p.name,detail:STATUS[p.status]+' · '+(p.reserve===null?'Deelnemer':'Reserve '+p.reserve)});
@@ -50,4 +50,25 @@ export function postDrawStatus(data,key){
 }
 export function postDrawLog(data,key){
   return data.changes.filter(c=>c.event===RANKINGS[key].event&&Date.parse(c.at)>=DRAW_MS).slice().reverse();
+}
+
+// Classification is based on the most recent explicit status transition in the
+// persistent detection log, not on the time a browser opens or a workflow fails.
+// A new/reappearing row already marked withdrawn has no known withdrawal time.
+export function withdrawalInfo(data,p){
+  if(p?.status!=='withdrawn')return null;
+  let latest=null;
+  for(const c of data.changes??[]){
+    if(c.event!==p.event||!Number.isFinite(Date.parse(c.at))||Date.parse(c.at)>Date.parse(data.checkedAt))continue;
+    if(!((c.after&&same(c.after,p))||(!c.after&&c.before&&same(c.before,p))))continue;
+    if(c.before&&c.after&&c.before.status===c.after.status)continue;
+    if(!latest||Date.parse(c.at)>=Date.parse(latest.at))latest=c;
+  }
+  if(!latest?.before||latest.before.status==='withdrawn'||latest.after?.status!=='withdrawn')
+    return {code:'withdrawn',at:null};
+  return {code:Date.parse(latest.at)>=DRAW_MS?'withdrawn-after-draw':'withdrawn',at:latest.at};
+}
+export function rankingWithdrawal(data,frozenRow){
+  const current=data.participants.find(p=>same(p,frozenRow));
+  return withdrawalInfo(data,current);
 }

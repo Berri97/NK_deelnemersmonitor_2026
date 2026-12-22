@@ -45,7 +45,7 @@
       <article class="scorecard scorecard--withdrawn">
         <span class="scorecard__label">Afgemeld</span>
         <strong id="withdrawnCount">0</strong>
-        <small id="withdrawnSplit">geregistreerd op de bronlijst</small>
+        <small id="withdrawnSplit">geregistreerd op de bronlijst</small><small class="withdrawal-detection" id="withdrawnAfterDrawCount">0 na loting gedetecteerd (inbegrepen)</small>
       </article>
       <article class="scorecard scorecard--changes">
         <span class="scorecard__label">Wijzigingen</span>
@@ -71,7 +71,8 @@
         <button class="filter is-active" data-status="all">Alle statussen</button>
         <button class="filter" data-status="confirmed"><i class="dot dot--confirmed"></i> Bevestigd</button>
         <button class="filter" data-status="pending"><i class="dot dot--pending"></i> Onbevestigd</button>
-        <button class="filter" data-status="withdrawn"><i class="dot dot--withdrawn"></i> Afgemeld</button>
+        <button class="filter" data-status="withdrawn"><i class="dot dot--withdrawn"></i> Afgemeld (alle)</button>
+        <button class="filter" data-status="withdrawn-after-draw"><i class="dot dot--withdrawn-after-draw"></i> Afgemeld na loting</button>
         <label class="reserve-toggle"><input id="reservesOnly" type="checkbox"> Alleen reserves</label>
       </div>
 
@@ -85,6 +86,7 @@
         <div id="emptyState" class="empty" hidden>Geen deelnemers gevonden met deze filters.</div>
       </div>
       <p class="resultline"><span id="resultCount"></span> deelnemers getoond</p>
+      <p class="resultline">‘Afgemeld na loting’ = expliciete statuswijziging naar afgemeld gedetecteerd vanaf 24 december 17:00. Het werkelijke afmeldmoment kan eerder zijn; een verdwenen rijder is geen afmelding.</p>
     </section>
 
     <section class="changes-section">
@@ -106,7 +108,7 @@
 
   <footer><span>NK Mannen Deelnemersmonitor</span><span>Niet de officiële startlijst · Sportity en KNSB blijven leidend</span></footer>
   <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
   <script type="module" src="ranking-view.mjs"></script>
 </body>
 </html>

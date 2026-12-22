@@ -27,7 +27,7 @@ De openbare KNSB-pagina's zijn dynamische webapplicaties. De live browserverbind
 
 ## Lokaal gebruiken (Mac)
 
-Open `public/index.html` om de opgeslagen stand te bekijken. Dit is geen automatische lokale broncontrole. Voor een proef met Node.js 22+ en internet:
+Serveer de map `public` lokaal via HTTP (bijvoorbeeld `python3 -m http.server 8000 --directory public` vanuit de hoofdmap en open `http://localhost:8000`). De ES-modules vereisen HTTP; rechtstreeks openen via `file://` wordt niet ondersteund. Dit is geen automatische lokale broncontrole. Voor een proef met Node.js 22+ en internet:
 
 ```bash
 npm install
@@ -58,3 +58,7 @@ Bekijk `diagnostics/`. Na verificatie kun je `npm run update` uitvoeren en de lo
 Vanaf 17:00 Nederlandse tijd (16:00 UTC) worden de vier rankings, hun historie tot de vastgezette meting en Excel-export permanent bewaard in `window.NK_DATA.drawLock`. Dit is de laatste geldige, afgeronde bronmeting strikt vóór de deadline, geen officiële lotingsuitslag. Bij een vertraagde run of bronfout worden de opgeslagen succesvolle snapshots geraadpleegd; ontbreekt een geldige snapshot, dan zijn ranking en export geblokkeerd terwijl de deelnemersmonitor doorloopt. Het werkelijke meetmoment blijft zichtbaar. Actuele afmeldingen, doorgeschoven reserves en detecties na de deadline staan afzonderlijk; de ranking wordt niet herberekend.
 
 Handmatig: Actions → NK deelnemersmonitor → Run workflow → main → `freeze` (vanaf 17:00). Deze actie leest geen KNSB-bron en kan een bestaande lock niet overschrijven. `update` blijft deelnemers bijwerken, `probe` schrijft niets. Controleer de vastgezette stand tegen de officiële loting. De workflow plant controles op minuut 0, 25 en 50 op 22/23 december, iedere 5 minuten op 24 december vóór 17:00, iedere 15 minuten daarna t/m 28 december. GitHub kan geplande runs vertragen. `NK_MONITOR_ENABLED=true` blijft vereist. Testbranch en PR voeren alleen `npm test` en syntaxchecks uit; geen bronopvraag of publicatie.
+
+### Afmeldstatus na loting
+
+De deelnemerslijst toont `Afgemeld na loting` met het detectietijdstip als de meest recente expliciete statuswijziging naar afgemeld vanaf 24 december 17:00 CET is gedetecteerd. De aparte filter en teller zijn een subset van alle afmeldingen, niet extra deelnemers. In de vastgezette ranking verschijnt hetzelfde actuele label naast de oorspronkelijke status, zonder posities, groepen, bronstatus of Excel-export te wijzigen. Een nieuw aangetroffen rijder die al afgemeld is, een verdwenen bronrij of een afmelding zonder bekende statusovergang wordt niet als afmelding na loting geclassificeerd. Detectietijd is niet het daadwerkelijke afmeldmoment; een overgang tussen twee metingen kan vóór de loting hebben plaatsgevonden.
