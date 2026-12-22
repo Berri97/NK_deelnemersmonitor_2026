@@ -73,9 +73,9 @@ export function rankingHistory(data,sheet){
   return result;
 }
 export const displayDate=d=>d?d.split('-').reverse().join('-'):'—';
-export function exportRows(data,all){
+export function exportRows(data,all,{now=Date.now(),drawAt=null}={}){
   return Object.entries(RANKINGS).map(([k,s])=>({name:k,rows:[
-    [title(s),'Rankingtijden uit Excel 21-12-2026'],['Laatste succesvolle bronmeting',data.checkedAt],['Inschrijfdeadline (monitor)',data.deadline],['Status bron',data.monitor?.status??'onbekend'],['Fase',phase(data).label],['Actualiteit',phase(data).failed?'Bronfout; laatst geldige meting':phase(data).stale?'Meting ouder dan 15 minuten':'Laatste meting beschikbaar'],[],['Positie','Wed.nr.','Naam','Tijd','Baan','Datum','Status','Opmerking'],
+    [title(s),'Rankingtijden uit Excel 21-12-2026'],['Laatste succesvolle bronmeting',data.checkedAt],['Inschrijfdeadline (monitor)',data.deadline],['Status bron',data.monitor?.status??'onbekend'],['Fase',drawAt?'Vastgezet voor loting':phase(data,now).label],['Actualiteit',phase(data,now).failed?'Bronfout; laatst geldige meting':phase(data,now).stale?'Meting ouder dan 15 minuten':'Laatste meting beschikbaar'],...(drawAt?[['Lotingsdeadline',drawAt],['Toelichting','Laatste geslaagde bronmeting vóór loting; geen officiële lotingsuitslag']]:[]),[],['Positie','Wed.nr.','Naam','Tijd','Baan','Datum','Status','Opmerking'],
     ...['participants','reserves','withdrawn','absent'].flatMap(group=>[[{participants:'Deelnemers',reserves:'Reserves',withdrawn:'Afgemeld',absent:'Niet op bronlijst'}[group]],...all[k][group].map(p=>[group==='participants'?p.rank??'':group==='reserves'?`Reserve ${p.reserve}`:'',p.number,p.name,p.time??'',p.rink??'',displayDate(p.date),STATUS[p.status],p.issue])]),[],['Wijzigingshistorie'],['Detectie','Naam','Van','Naar'],...rankingHistory(data,s).flatMap(b=>b.changes.map(c=>[b.at,c.name,c.before,c.after]))
   ]}));
 }

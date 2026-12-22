@@ -31,3 +31,5 @@
  .ranking-table td:nth-child(3) small{font-size:.68rem}
  .ranking-scroll{overflow-x:auto;overscroll-behavior-x:contain}
 }
+
+#postDraw{margin-top:1.5rem;padding:1rem;border:1px solid #cbd5e1;border-radius:8px;overflow-wrap:anywhere}#postDraw[hidden]{display:none}#postDraw h3{margin:0 0 .6rem}#postDraw ul{padding-left:1.25rem}#postDraw summary{cursor:pointer;font-weight:600}
