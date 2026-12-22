@@ -4,18 +4,44 @@ on:
     # UTC: December in Amsterdam is UTC+1.
     - cron: '*/25 * 20-22 12 *'
     - cron: '*/25 0-22 23 12 *'
-    - cron: '*/5 23 23 12 *'
-    - cron: '*/5 0-15 24 12 *'
-    - cron: '*/15 16-23 24 12 *'
+    - cron: '*/15 23 23 12 *'
+    - cron: '5,10,20,25,35,40,50,55 23 23 12 *'
+    - cron: '*/15 0-23 24 12 *'
+    - cron: '5,10,20,25,35,40,50,55 0-22 24 12 *'
     - cron: '*/15 * 25-27 12 *'
     - cron: '*/15 0-22 28 12 *'
   workflow_dispatch:
     inputs:
       mode:
-        description: 'probe = bron testen; update = monitor bijwerken; freeze = lotingsranking vastzetten zonder bronopvraag'
+        description: 'probe / update / start-draw / correct-withdrawal'
         type: choice
-        options: [probe, update, freeze]
+        options: [probe, update, start-draw, correct-withdrawal]
         default: probe
+      checked_at:
+        description: 'start-draw: exacte meting-ID van gecontroleerde stand (ISO)'
+        type: string
+      correction_event:
+        description: 'Correctie: onderdeel'
+        type: choice
+        options: [allround, sprint]
+        default: allround
+      correction_number:
+        description: 'Correctie: actueel wedstrijdnummer'
+        type: string
+      detected_at:
+        description: 'Correctie: exacte detectietijd (ISO) uit deelnemerslijst'
+        type: string
+      reason:
+        description: 'Correctie: openbare zakelijke reden, geen medische/persoonlijke details'
+        type: string
+      correction_mode:
+        description: 'Correctie: alleen status of expliciet nieuwe rankingversie'
+        type: choice
+        options: [status, ranking]
+        default: status
+      promote_number:
+        description: 'Optioneel: wedstrijdnummer officieel doorgeschoven reserve bij rankingcorrectie'
+        type: string
 permissions:
   contents: write
   pages: write
@@ -40,9 +66,13 @@ jobs:
           MODE: ${{ inputs.mode }}
           EVENT: ${{ github.event_name }}
           ENABLED: ${{ vars.NK_MONITOR_ENABLED }}
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
           now=$(TZ=Europe/Amsterdam date +%F)
           if [[ "$EVENT" == schedule && ( "$ENABLED" != true || "$now" < 2026-12-20 || "$now" > 2026-12-28 ) ]]; then
+            echo 'run=false' >> "$GITHUB_OUTPUT"
+            echo 'publish=false' >> "$GITHUB_OUTPUT"
+          elif [[ "$EVENT" == schedule && "$SCHEDULE" == '5,10,20,25,35,40,50,55 0-23 24 12 *' ]] && node scripts/schedule.mjs; then
             echo 'run=false' >> "$GITHUB_OUTPUT"
             echo 'publish=false' >> "$GITHUB_OUTPUT"
           else
@@ -56,14 +86,29 @@ jobs:
       - name: Test vergelijkingslogica
         if: steps.gate.outputs.run == 'true'
         run: npm test
-      - name: Lees KNSB-bronnen
+      - name: Broncontrole of handmatig lotingsbesluit
         id: source
         if: steps.gate.outputs.run == 'true'
         continue-on-error: true
         env:
           MODE: ${{ inputs.mode }}
+          REFEREE_ACTORS: ${{ vars.NK_REFEREE_ACTORS || github.repository_owner }}
+          REFEREE_TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+          CHECKED_AT: ${{ inputs.checked_at }}
+          CORRECTION_EVENT: ${{ inputs.correction_event }}
+          CORRECTION_NUMBER: ${{ inputs.correction_number }}
+          DETECTED_AT: ${{ inputs.detected_at }}
+          CORRECTION_REASON: ${{ inputs.reason }}
+          CORRECTION_MODE: ${{ inputs.correction_mode }}
+          PROMOTE_NUMBER: ${{ inputs.promote_number }}
         run: |
-          if [[ "$MODE" == probe ]]; then npm run probe; elif [[ "$MODE" == freeze ]]; then node scripts/update.mjs --freeze; else npm run update; fi
+          case "$MODE" in
+            probe) npm run probe ;;
+            start-draw) node scripts/update.mjs --start-draw ;;
+            correct-withdrawal) node scripts/update.mjs --correct-withdrawal ;;
+            update|'') npm run update ;;
+            *) exit 1 ;;
+          esac
       - name: Bewaar diagnose bij fout of proef
         if: always() && steps.gate.outputs.run == 'true' && (steps.source.outcome == 'failure' || inputs.mode == 'probe')
         uses: actions/upload-artifact@v4
@@ -73,7 +118,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
       - name: Bewaar meting en logboek in Git
-        if: steps.gate.outputs.publish == 'true' && (steps.source.outcome == 'success' || (steps.source.outcome == 'failure' && inputs.mode != 'freeze'))
+        if: steps.gate.outputs.publish == 'true' && (steps.source.outcome == 'success' || (steps.source.outcome == 'failure' && inputs.mode != 'start-draw' && inputs.mode != 'correct-withdrawal'))
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -83,16 +128,16 @@ jobs:
             git push origin HEAD
           fi
       - uses: actions/configure-pages@v5
-        if: steps.gate.outputs.publish == 'true' && (steps.source.outcome == 'success' || (steps.source.outcome == 'failure' && inputs.mode != 'freeze'))
+        if: steps.gate.outputs.publish == 'true' && (steps.source.outcome == 'success' || (steps.source.outcome == 'failure' && inputs.mode != 'start-draw' && inputs.mode != 'correct-withdrawal'))
       - uses: actions/upload-pages-artifact@v3
-        if: steps.gate.outputs.publish == 'true' && (steps.source.outcome == 'success' || (steps.source.outcome == 'failure' && inputs.mode != 'freeze'))
+        if: steps.gate.outputs.publish == 'true' && (steps.source.outcome == 'success' || (steps.source.outcome == 'failure' && inputs.mode != 'start-draw' && inputs.mode != 'correct-withdrawal'))
         with:
           path: public
       - name: Meld bronfout in runoverzicht
         if: steps.source.outcome == 'failure'
         run: echo '::warning::Broncontrole mislukt. Vorige meting blijft behouden; zie diagnose-artifact.'
       - name: Laat mislukte proef of handmatige vastzetactie expliciet falen
-        if: (inputs.mode == 'probe' || inputs.mode == 'freeze') && steps.source.outcome == 'failure'
+        if: (inputs.mode == 'probe' || inputs.mode == 'start-draw' || inputs.mode == 'correct-withdrawal') && steps.source.outcome == 'failure'
         run: exit 1
   deploy:
     if: needs.monitor.outputs.publish == 'true'

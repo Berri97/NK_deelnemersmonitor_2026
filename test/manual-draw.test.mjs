@@ -1,0 +1,58 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {startDraw,drawView,withdrawalInfo,correctWithdrawal,effectiveDraw,authorizedActor,postDrawLog} from '../public/draw-lock.mjs';
+import {applySuccess} from '../scripts/model.mjs';
+import {skipExtraDrawCheck} from '../scripts/schedule.mjs';
+import {makeXlsx} from '../public/ranking-xlsx.mjs';
+const at='2026-12-24T16:10:00Z',start='2026-12-24T16:12:00Z',post='2026-12-24T16:15:00Z',decisionAt='2026-12-24T16:17:00Z';
+const p=(event,number,reserve=null)=>({event,number,id:'test-'+event+'-'+number,name:'Fictieve rijder '+number,category:'HSA',club:'Testclub',reserve,status:'confirmed'});
+const data=()=>({checkedAt:at,deadline:'2026-12-22T19:00:00Z',monitor:{status:'ok'},participants:[p('sprint',1),p('sprint',2,1),p('sprint',3,2),p('allround',4)],changes:[]});
+const lock=d=>startDraw(d,{now:Date.parse(start),expectedCheckedAt:d.checkedAt,actor:'ref'});
+const update=(d,fn,time=post)=>applySuccess(d,d.participants.map(fn),time);
+const withdrawn=d=>update(d,x=>x.number===1?{...x,status:'withdrawn'}:x.number===3?{...x,reserve:null}:x);
+const opts={event:'sprint',number:1,detectedAt:post,reason:'Tijdig ontvangen',actor:'ref',now:Date.parse(decisionAt)};
+test('late planned time is still before draw; actual start controls status and schedule',()=>{
+  const d=data(),late=withdrawn(d);
+  assert.equal(drawView(late).mode,'live');
+  assert.equal(withdrawalInfo(late,late.participants.find(x=>x.number===1)).code,'withdrawn');
+  assert.equal(skipExtraDrawCheck(late),false);
+  const locked=lock(d),next=withdrawn(locked);
+  assert.equal(skipExtraDrawCheck(next),true);
+  assert.equal(withdrawalInfo(next,next.participants.find(x=>x.number===1)).code,'withdrawn-after-draw');
+  assert.equal(postDrawLog(next,'M500S').length,2);
+});
+test('status correction is episode-specific and leaves original Excel unchanged',()=>{
+  const d=withdrawn(lock(data())),original=JSON.stringify(d.drawLock);
+  const corrected=correctWithdrawal(d,opts);
+  assert.equal(withdrawalInfo(corrected,corrected.participants.find(x=>x.number===1)).code,'withdrawn');
+  assert.equal(JSON.stringify(corrected.drawLock),original);
+  assert.equal(effectiveDraw(corrected).version,1);
+  assert.equal(corrected.refereeDecisions[0].actor,'ref');
+  assert.equal(corrected.changes.at(-1).type,'referee-decision');
+  assert.throws(()=>correctWithdrawal(corrected,opts),/al gecorrigeerd/);
+  const reconfirm=update(corrected,x=>x.number===1?{...x,status:'confirmed'}:x,'2026-12-24T16:20:00Z');
+  const again=update(reconfirm,x=>x.number===1?{...x,status:'withdrawn'}:x,'2026-12-24T16:25:00Z');
+  assert.equal(withdrawalInfo(again,again.participants.find(x=>x.number===1)).code,'withdrawn-after-draw');
+});
+test('explicit corrected ranking preserves original, uses only selected official reserve',()=>{
+  const d=withdrawn(lock(data())),original=JSON.stringify(d.drawLock);
+  const status=correctWithdrawal(d,opts);
+  const revised=correctWithdrawal(status,{...opts,revise:true,promoteNumber:3});
+  assert.equal(JSON.stringify(revised.drawLock),original);
+  assert.deepEqual(revised.participants,d.participants);
+  assert.equal(effectiveDraw(revised).version,2);
+  assert.deepEqual(effectiveDraw(revised).rankings.M500S.participants.map(x=>x.number),[3]);
+  assert.deepEqual(effectiveDraw(revised).rankings.M500S.reserves.map(x=>x.number),[2]);
+  assert.equal(effectiveDraw(revised).rankings.M500S.withdrawn[0].number,1);
+  assert.notDeepEqual(makeXlsx(effectiveDraw(revised).sheets),makeXlsx(d.drawLock.sheets));
+  assert.throws(()=>correctWithdrawal(d,{...opts,revise:true,promoteNumber:2}),/Reserve niet officieel/);
+  assert.throws(()=>correctWithdrawal(d,{...opts,detectedAt:at}),/Geen overeenkomende/);
+  assert.throws(()=>correctWithdrawal(d,{...opts,reason:''}),/Ongeldige/);
+});
+test('only allowlisted actor and triggering actor are accepted',()=>{
+  assert.equal(authorizedActor('Berri97','Berri97','Berri97'),true);
+  assert.equal(authorizedActor('REF','ref','Berri97, ref'),true);
+  assert.equal(authorizedActor('Berri97','other','Berri97'),false);
+  assert.equal(authorizedActor('other','Berri97','Berri97'),false);
+  assert.equal(authorizedActor('ref','ref',''),false);
+});

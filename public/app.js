@@ -23,7 +23,7 @@ function renderSummary() {
     document.querySelector(`#${status}Split`).textContent = `${rows.filter(p=>p.reserve===null).length} deelnemers · ${rows.filter(p=>p.reserve!==null).length} reserves`;
   }
   const post=data.participants.filter(p=>(state.event==='all'||p.event===state.event)&&afterDraw(p)).length;
-  document.querySelector('#withdrawnAfterDrawCount').textContent=post+' na loting gedetecteerd (inbegrepen)';
+  document.querySelector('#withdrawnAfterDrawCount').textContent=post+' afgemeld na loting (inbegrepen)';
   document.querySelector('#changeCount').textContent = Math.max(0, data.changes.filter(x => x.type !== 'snapshot' && (state.event === 'all' || x.event === state.event)).length);
 }
 
@@ -44,7 +44,7 @@ function renderRows() {
       <td>${p.number}</td>
       <td>${esc(p.name)}<br><small>${esc(p.category)}</small></td>
       <td><span class="eventtag">${eventLabels[p.event]}</span></td>
-      <td><span class="badge badge--${code}"><i class="dot dot--${code}"></i>${labels[code]}</span>${code==='withdrawn-after-draw'?`<small class="withdrawal-detection">Gedetecteerd: ${esc(fmt.format(new Date(info.at)))}</small>`:''}</td>
+      <td><span class="badge badge--${code}"><i class="dot dot--${code}"></i>${labels[code]}</span>${info?.decision?`<small class="withdrawal-detection">Verwerkt vóór loting (besluit scheidsrechter)</small>`:code==='withdrawn-after-draw'?`<small class="withdrawal-detection">Gedetecteerd: ${esc(fmt.format(new Date(info.at)))} · ${esc(info.at)}</small>`:''}</td>
       <td class="reserve">${p.reserve === null ? 'Deelnemer' : `Reserve ${p.reserve}`}</td>
       <td>${esc(p.club)}</td>
     </tr>`;}).join('');
@@ -85,6 +85,8 @@ function renderMeta() {
   const el=document.querySelector('#monitorState'); el.dataset.status=status;
   el.innerHTML=`<span></span> ${statusText[status]}`;
   document.querySelector('#checkedAt').textContent = `Laatste succesvolle meting: ${fmt.format(new Date(data.checkedAt))}`;
+  document.querySelector('#drawState').textContent = data.drawLock ? 'Geloot · '+fmt.format(new Date(data.drawLock.lockedAt)) : 'Voor loting · gepland 24 december 17:00';
+  document.querySelector('#reviewedAt').textContent = 'Meting-ID voor start-draw: '+data.checkedAt;
   document.querySelector('#deadline').textContent = `Inschrijving sluit (nulmeting): ${fmt.format(new Date(data.deadline))}`;
   document.querySelector('#lastAttempt').textContent = monitor.lastAttempt ? `Laatste poging: ${fmt.format(new Date(monitor.lastAttempt))}` : 'Automatische controle nog niet uitgevoerd';
   document.querySelector('#monitorMessage').textContent = refreshFailed ? 'Dashboardgegevens konden niet worden vernieuwd. Vorige stand blijft zichtbaar.' : status==='stale' ? 'Meer dan 15 minuten sinds de laatste geslaagde meting. GitHub kan controles vertragen.' : status==='ended' ? 'Geplande monitoring is beëindigd.' : monitor.message ?? '';
