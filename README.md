@@ -52,3 +52,9 @@ Bekijk `diagnostics/`. Na verificatie kun je `npm run update` uitvoeren en de lo
 ## Uitgevoerde tests
 
 `npm test`: 12 tests geslaagd (nulmeting, wijzigingen, deduplicatie, afmeldingen, reserveposities, onafhankelijke onderdelen, parser met gesimuleerde tabel, foutafhandeling). De tests gebruiken de onveranderde nulmeting, zodat ze na nieuwe metingen blijven slagen. Chromium: 9 controles op een inline kopie van de dashboardbestanden geslaagd, inclusief filters en aantallen. De echte KNSB-pagina's en de GitHub-workflow/Pages-deployment zijn niet end-to-end geverifieerd. De repository is niet aangemaakt of gepubliceerd.
+
+## Lotingsdeadline 24 december 2026
+
+Vanaf 17:00 Nederlandse tijd (16:00 UTC) worden de vier rankings, hun historie tot de vastgezette meting en Excel-export permanent bewaard in `window.NK_DATA.drawLock`. Dit is de laatste geldige, afgeronde bronmeting strikt vóór de deadline, geen officiële lotingsuitslag. Bij een vertraagde run of bronfout worden de opgeslagen succesvolle snapshots geraadpleegd; ontbreekt een geldige snapshot, dan zijn ranking en export geblokkeerd terwijl de deelnemersmonitor doorloopt. Het werkelijke meetmoment blijft zichtbaar. Actuele afmeldingen, doorgeschoven reserves en detecties na de deadline staan afzonderlijk; de ranking wordt niet herberekend.
+
+Handmatig: Actions → NK deelnemersmonitor → Run workflow → main → `freeze` (vanaf 17:00). Deze actie leest geen KNSB-bron en kan een bestaande lock niet overschrijven. `update` blijft deelnemers bijwerken, `probe` schrijft niets. Controleer de vastgezette stand tegen de officiële loting. De workflow plant controles op minuut 0, 25 en 50 op 22/23 december, iedere 5 minuten op 24 december vóór 17:00, iedere 15 minuten daarna t/m 28 december. GitHub kan geplande runs vertragen. `NK_MONITOR_ENABLED=true` blijft vereist. Testbranch en PR voeren alleen `npm test` en syntaxchecks uit; geen bronopvraag of publicatie.

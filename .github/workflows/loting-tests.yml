@@ -1,0 +1,17 @@
+name: Lotingsranking tests (geen productie)
+on:
+  pull_request:
+  push:
+    branches: ['feature/lotingsdeadline-2026']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: node --check public/ranking-view.mjs && node --check scripts/update.mjs
