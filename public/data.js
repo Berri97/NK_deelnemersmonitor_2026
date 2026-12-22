@@ -1,5 +1,5 @@
 window.NK_DATA = {
-  "checkedAt": "2026-12-22T10:47:18.786Z",
+  "checkedAt": "2026-12-22T12:19:51.055Z",
   "deadline": "2026-12-22T20:00:00+01:00",
   "sources": {
     "allround": "https://inschrijven.schaatsen.nl/#/wedstrijd/3b13cea7-60ce-4671-8df2-281db73d723f/deelnemers",
@@ -34,7 +34,7 @@ window.NK_DATA = {
       "category": "HN2",
       "reserve": null,
       "club": "Hardrijders Club Heerenveen",
-      "status": "pending"
+      "status": "confirmed"
     },
     {
       "id": "c3fa931f-3564-4e6d-8845-ee0d39804603",
@@ -384,7 +384,7 @@ window.NK_DATA = {
       "category": "HSB",
       "reserve": null,
       "club": "IJssport Vereniging Leiden",
-      "status": "pending"
+      "status": "confirmed"
     },
     {
       "id": "d3c60917-6c70-42fa-99d8-424d8de9f4e3",
@@ -706,10 +706,66 @@ window.NK_DATA = {
         "club": "Hardrijders Club Heerenveen",
         "status": "confirmed"
       }
+    },
+    {
+      "at": "2026-12-22T12:19:51.055Z",
+      "type": "status",
+      "event": "allround",
+      "title": "Chris de Velde · Deelname bevestigd",
+      "detail": "Onbevestigd → Bevestigd",
+      "participant": "Chris de Velde",
+      "before": {
+        "id": "6d57fa54-7f35-4185-9672-9feeb311dce0",
+        "event": "allround",
+        "number": 75,
+        "name": "Chris de Velde",
+        "category": "HN2",
+        "reserve": null,
+        "club": "Hardrijders Club Heerenveen",
+        "status": "pending"
+      },
+      "after": {
+        "id": "6d57fa54-7f35-4185-9672-9feeb311dce0",
+        "event": "allround",
+        "number": 75,
+        "name": "Chris de Velde",
+        "category": "HN2",
+        "reserve": null,
+        "club": "Hardrijders Club Heerenveen",
+        "status": "confirmed"
+      }
+    },
+    {
+      "at": "2026-12-22T12:19:51.055Z",
+      "type": "status",
+      "event": "sprint",
+      "title": "Kjeld Nuis · Deelname bevestigd",
+      "detail": "Onbevestigd → Bevestigd",
+      "participant": "Kjeld Nuis",
+      "before": {
+        "id": "2fd003a7-6d45-49f9-b095-1a530786877a",
+        "event": "sprint",
+        "number": 166,
+        "name": "Kjeld Nuis",
+        "category": "HSB",
+        "reserve": null,
+        "club": "IJssport Vereniging Leiden",
+        "status": "pending"
+      },
+      "after": {
+        "id": "2fd003a7-6d45-49f9-b095-1a530786877a",
+        "event": "sprint",
+        "number": 166,
+        "name": "Kjeld Nuis",
+        "category": "HSB",
+        "reserve": null,
+        "club": "IJssport Vereniging Leiden",
+        "status": "confirmed"
+      }
     }
   ],
   "monitor": {
-    "lastAttempt": "2026-12-22T10:47:18.786Z",
+    "lastAttempt": "2026-12-22T12:19:51.055Z",
     "status": "ok",
     "message": "Beide bronlijsten tweemaal gelijk uitgelezen.",
     "intervalMinutes": 5
