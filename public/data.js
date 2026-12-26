@@ -1,5 +1,5 @@
 window.NK_DATA = {
-  "checkedAt": "2026-12-26T14:16:19.079Z",
+  "checkedAt": "2026-12-26T16:40:38.338Z",
   "deadline": "2026-12-22T20:00:00+01:00",
   "sources": {
     "allround": "https://inschrijven.schaatsen.nl/#/wedstrijd/3b13cea7-60ce-4671-8df2-281db73d723f/deelnemers",
@@ -1231,7 +1231,7 @@ window.NK_DATA = {
     }
   ],
   "monitor": {
-    "lastAttempt": "2026-12-26T14:16:19.079Z",
+    "lastAttempt": "2026-12-26T16:40:38.338Z",
     "status": "ok",
     "message": "Beide bronlijsten tweemaal gelijk uitgelezen.",
     "intervalMinutes": 5
