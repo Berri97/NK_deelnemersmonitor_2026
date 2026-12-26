@@ -1,5 +1,5 @@
 window.NK_DATA = {
-  "checkedAt": "2026-12-26T10:30:51.568Z",
+  "checkedAt": "2026-12-26T14:16:19.079Z",
   "deadline": "2026-12-22T20:00:00+01:00",
   "sources": {
     "allround": "https://inschrijven.schaatsen.nl/#/wedstrijd/3b13cea7-60ce-4671-8df2-281db73d723f/deelnemers",
@@ -282,7 +282,7 @@ window.NK_DATA = {
       "number": 155,
       "name": "Bryant Boogert",
       "category": "HN3",
-      "reserve": 5,
+      "reserve": 4,
       "club": "IJssportvereniging Alblasserwaard",
       "status": "confirmed"
     },
@@ -292,7 +292,7 @@ window.NK_DATA = {
       "number": 158,
       "name": "Geophrey Coenraad",
       "category": "HN1",
-      "reserve": 8,
+      "reserve": 7,
       "club": "IJsclub Tilburg",
       "status": "confirmed"
     },
@@ -364,7 +364,7 @@ window.NK_DATA = {
       "category": "HSB",
       "reserve": null,
       "club": "IJssport Vereniging Leiden",
-      "status": "confirmed"
+      "status": "withdrawn"
     },
     {
       "id": "d3c60917-6c70-42fa-99d8-424d8de9f4e3",
@@ -392,7 +392,7 @@ window.NK_DATA = {
       "number": 151,
       "name": "Max Bergsma",
       "category": "HN4",
-      "reserve": 3,
+      "reserve": 2,
       "club": "Hardrijders Club Heerenveen",
       "status": "confirmed"
     },
@@ -412,7 +412,7 @@ window.NK_DATA = {
       "number": 164,
       "name": "Mika van Essen",
       "category": "HSA",
-      "reserve": 4,
+      "reserve": 3,
       "club": "Schaats- en Skeelerclub DNIJ Apeldoorn",
       "status": "confirmed"
     },
@@ -452,7 +452,7 @@ window.NK_DATA = {
       "number": 175,
       "name": "Pim Stuij",
       "category": "HSA",
-      "reserve": 1,
+      "reserve": null,
       "club": "STV Lekstreek",
       "status": "confirmed"
     },
@@ -462,7 +462,7 @@ window.NK_DATA = {
       "number": 165,
       "name": "Rinze Bart de Glee",
       "category": "HN4",
-      "reserve": 7,
+      "reserve": 6,
       "club": "Hardrijders Club Heerenveen",
       "status": "confirmed"
     },
@@ -472,7 +472,7 @@ window.NK_DATA = {
       "number": 170,
       "name": "Roel Regts",
       "category": "HN2",
-      "reserve": 6,
+      "reserve": 5,
       "club": "Hardrijders Club Heerenveen",
       "status": "confirmed"
     },
@@ -522,7 +522,7 @@ window.NK_DATA = {
       "number": 159,
       "name": "Ted Dalrymple",
       "category": "HN4",
-      "reserve": 2,
+      "reserve": 1,
       "club": "HardrijVereniging Den Haag-Westland",
       "status": "confirmed"
     },
@@ -976,10 +976,262 @@ window.NK_DATA = {
         "status": "pending"
       },
       "after": null
+    },
+    {
+      "at": "2026-12-26T14:16:19.079Z",
+      "type": "reserve",
+      "event": "sprint",
+      "title": "Bryant Boogert · Reservepositie gewijzigd",
+      "detail": "Reserve 5 → Reserve 4",
+      "participant": "Bryant Boogert",
+      "before": {
+        "id": "e8938793-5e15-4a43-b952-d0146aaf812e",
+        "event": "sprint",
+        "number": 155,
+        "name": "Bryant Boogert",
+        "category": "HN3",
+        "reserve": 5,
+        "club": "IJssportvereniging Alblasserwaard",
+        "status": "confirmed"
+      },
+      "after": {
+        "id": "e8938793-5e15-4a43-b952-d0146aaf812e",
+        "event": "sprint",
+        "number": 155,
+        "name": "Bryant Boogert",
+        "category": "HN3",
+        "reserve": 4,
+        "club": "IJssportvereniging Alblasserwaard",
+        "status": "confirmed"
+      }
+    },
+    {
+      "at": "2026-12-26T14:16:19.079Z",
+      "type": "reserve",
+      "event": "sprint",
+      "title": "Geophrey Coenraad · Reservepositie gewijzigd",
+      "detail": "Reserve 8 → Reserve 7",
+      "participant": "Geophrey Coenraad",
+      "before": {
+        "id": "41746b8d-fd76-4740-8278-b76b93f22f53",
+        "event": "sprint",
+        "number": 158,
+        "name": "Geophrey Coenraad",
+        "category": "HN1",
+        "reserve": 8,
+        "club": "IJsclub Tilburg",
+        "status": "confirmed"
+      },
+      "after": {
+        "id": "41746b8d-fd76-4740-8278-b76b93f22f53",
+        "event": "sprint",
+        "number": 158,
+        "name": "Geophrey Coenraad",
+        "category": "HN1",
+        "reserve": 7,
+        "club": "IJsclub Tilburg",
+        "status": "confirmed"
+      }
+    },
+    {
+      "at": "2026-12-26T14:16:19.079Z",
+      "type": "status",
+      "event": "sprint",
+      "title": "Kjeld Nuis · Afmelding",
+      "detail": "Bevestigd → Afgemeld",
+      "participant": "Kjeld Nuis",
+      "before": {
+        "id": "2fd003a7-6d45-49f9-b095-1a530786877a",
+        "event": "sprint",
+        "number": 166,
+        "name": "Kjeld Nuis",
+        "category": "HSB",
+        "reserve": null,
+        "club": "IJssport Vereniging Leiden",
+        "status": "confirmed"
+      },
+      "after": {
+        "id": "2fd003a7-6d45-49f9-b095-1a530786877a",
+        "event": "sprint",
+        "number": 166,
+        "name": "Kjeld Nuis",
+        "category": "HSB",
+        "reserve": null,
+        "club": "IJssport Vereniging Leiden",
+        "status": "withdrawn"
+      }
+    },
+    {
+      "at": "2026-12-26T14:16:19.079Z",
+      "type": "reserve",
+      "event": "sprint",
+      "title": "Max Bergsma · Reservepositie gewijzigd",
+      "detail": "Reserve 3 → Reserve 2",
+      "participant": "Max Bergsma",
+      "before": {
+        "id": "9174a54e-1ba0-4312-b7a0-fb12312e50f6",
+        "event": "sprint",
+        "number": 151,
+        "name": "Max Bergsma",
+        "category": "HN4",
+        "reserve": 3,
+        "club": "Hardrijders Club Heerenveen",
+        "status": "confirmed"
+      },
+      "after": {
+        "id": "9174a54e-1ba0-4312-b7a0-fb12312e50f6",
+        "event": "sprint",
+        "number": 151,
+        "name": "Max Bergsma",
+        "category": "HN4",
+        "reserve": 2,
+        "club": "Hardrijders Club Heerenveen",
+        "status": "confirmed"
+      }
+    },
+    {
+      "at": "2026-12-26T14:16:19.079Z",
+      "type": "reserve",
+      "event": "sprint",
+      "title": "Mika van Essen · Reservepositie gewijzigd",
+      "detail": "Reserve 4 → Reserve 3",
+      "participant": "Mika van Essen",
+      "before": {
+        "id": "eeb4bb88-e850-4a94-ae62-1f048c516bf0",
+        "event": "sprint",
+        "number": 164,
+        "name": "Mika van Essen",
+        "category": "HSA",
+        "reserve": 4,
+        "club": "Schaats- en Skeelerclub DNIJ Apeldoorn",
+        "status": "confirmed"
+      },
+      "after": {
+        "id": "eeb4bb88-e850-4a94-ae62-1f048c516bf0",
+        "event": "sprint",
+        "number": 164,
+        "name": "Mika van Essen",
+        "category": "HSA",
+        "reserve": 3,
+        "club": "Schaats- en Skeelerclub DNIJ Apeldoorn",
+        "status": "confirmed"
+      }
+    },
+    {
+      "at": "2026-12-26T14:16:19.079Z",
+      "type": "reserve",
+      "event": "sprint",
+      "title": "Pim Stuij · Doorgeschoven naar deelnemer",
+      "detail": "Reserve 1 → Deelnemer",
+      "participant": "Pim Stuij",
+      "before": {
+        "id": "8a648afe-3bb7-4fc8-976a-67067f05095a",
+        "event": "sprint",
+        "number": 175,
+        "name": "Pim Stuij",
+        "category": "HSA",
+        "reserve": 1,
+        "club": "STV Lekstreek",
+        "status": "confirmed"
+      },
+      "after": {
+        "id": "8a648afe-3bb7-4fc8-976a-67067f05095a",
+        "event": "sprint",
+        "number": 175,
+        "name": "Pim Stuij",
+        "category": "HSA",
+        "reserve": null,
+        "club": "STV Lekstreek",
+        "status": "confirmed"
+      }
+    },
+    {
+      "at": "2026-12-26T14:16:19.079Z",
+      "type": "reserve",
+      "event": "sprint",
+      "title": "Rinze Bart de Glee · Reservepositie gewijzigd",
+      "detail": "Reserve 7 → Reserve 6",
+      "participant": "Rinze Bart de Glee",
+      "before": {
+        "id": "baf626aa-d757-43d3-96da-4519f66e08b6",
+        "event": "sprint",
+        "number": 165,
+        "name": "Rinze Bart de Glee",
+        "category": "HN4",
+        "reserve": 7,
+        "club": "Hardrijders Club Heerenveen",
+        "status": "confirmed"
+      },
+      "after": {
+        "id": "baf626aa-d757-43d3-96da-4519f66e08b6",
+        "event": "sprint",
+        "number": 165,
+        "name": "Rinze Bart de Glee",
+        "category": "HN4",
+        "reserve": 6,
+        "club": "Hardrijders Club Heerenveen",
+        "status": "confirmed"
+      }
+    },
+    {
+      "at": "2026-12-26T14:16:19.079Z",
+      "type": "reserve",
+      "event": "sprint",
+      "title": "Roel Regts · Reservepositie gewijzigd",
+      "detail": "Reserve 6 → Reserve 5",
+      "participant": "Roel Regts",
+      "before": {
+        "id": "4565ba98-3ed9-42a7-a21c-7b39264ae03e",
+        "event": "sprint",
+        "number": 170,
+        "name": "Roel Regts",
+        "category": "HN2",
+        "reserve": 6,
+        "club": "Hardrijders Club Heerenveen",
+        "status": "confirmed"
+      },
+      "after": {
+        "id": "4565ba98-3ed9-42a7-a21c-7b39264ae03e",
+        "event": "sprint",
+        "number": 170,
+        "name": "Roel Regts",
+        "category": "HN2",
+        "reserve": 5,
+        "club": "Hardrijders Club Heerenveen",
+        "status": "confirmed"
+      }
+    },
+    {
+      "at": "2026-12-26T14:16:19.079Z",
+      "type": "reserve",
+      "event": "sprint",
+      "title": "Ted Dalrymple · Reservepositie gewijzigd",
+      "detail": "Reserve 2 → Reserve 1",
+      "participant": "Ted Dalrymple",
+      "before": {
+        "id": "655ea67b-d65a-400d-b1c4-bd01709cc55d",
+        "event": "sprint",
+        "number": 159,
+        "name": "Ted Dalrymple",
+        "category": "HN4",
+        "reserve": 2,
+        "club": "HardrijVereniging Den Haag-Westland",
+        "status": "confirmed"
+      },
+      "after": {
+        "id": "655ea67b-d65a-400d-b1c4-bd01709cc55d",
+        "event": "sprint",
+        "number": 159,
+        "name": "Ted Dalrymple",
+        "category": "HN4",
+        "reserve": 1,
+        "club": "HardrijVereniging Den Haag-Westland",
+        "status": "confirmed"
+      }
     }
   ],
   "monitor": {
-    "lastAttempt": "2026-12-26T10:30:51.568Z",
+    "lastAttempt": "2026-12-26T14:16:19.079Z",
     "status": "ok",
     "message": "Beide bronlijsten tweemaal gelijk uitgelezen.",
     "intervalMinutes": 5
