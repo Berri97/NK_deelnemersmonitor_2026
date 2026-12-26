@@ -1,5 +1,5 @@
 window.NK_DATA = {
-  "checkedAt": "2026-12-26T16:40:38.338Z",
+  "checkedAt": "2026-12-26T20:20:55.011Z",
   "deadline": "2026-12-22T20:00:00+01:00",
   "sources": {
     "allround": "https://inschrijven.schaatsen.nl/#/wedstrijd/3b13cea7-60ce-4671-8df2-281db73d723f/deelnemers",
@@ -24,7 +24,7 @@ window.NK_DATA = {
       "category": "HN2",
       "reserve": null,
       "club": "Hardrijders Club Heerenveen",
-      "status": "confirmed"
+      "status": "withdrawn"
     },
     {
       "id": "c3fa931f-3564-4e6d-8845-ee0d39804603",
@@ -42,7 +42,7 @@ window.NK_DATA = {
       "number": 54,
       "name": "Colin Breed",
       "category": "HN1",
-      "reserve": 3,
+      "reserve": 2,
       "club": "Hardrijders Club Heerenveen",
       "status": "confirmed"
     },
@@ -72,7 +72,7 @@ window.NK_DATA = {
       "number": 76,
       "name": "Hidde Westra",
       "category": "HN4",
-      "reserve": 6,
+      "reserve": 5,
       "club": "Hardrijders Club Heerenveen",
       "status": "confirmed"
     },
@@ -92,7 +92,7 @@ window.NK_DATA = {
       "number": 73,
       "name": "Jasper Tinga",
       "category": "HN4",
-      "reserve": 2,
+      "reserve": 1,
       "club": "Schaats Training Bolsward",
       "status": "confirmed"
     },
@@ -172,7 +172,7 @@ window.NK_DATA = {
       "number": 61,
       "name": "Mika Kolder",
       "category": "HN2",
-      "reserve": 4,
+      "reserve": 3,
       "club": "STC Rutten",
       "status": "confirmed"
     },
@@ -202,7 +202,7 @@ window.NK_DATA = {
       "number": 58,
       "name": "Robbert-Jan van Hardeveld",
       "category": "HN2",
-      "reserve": 5,
+      "reserve": 4,
       "club": "S.T.D. Sint Nicolaasga",
       "status": "confirmed"
     },
@@ -252,7 +252,7 @@ window.NK_DATA = {
       "number": 66,
       "name": "Ties van Seumeren",
       "category": "HN3",
-      "reserve": 1,
+      "reserve": null,
       "club": "Schaatsvereniging Utrecht",
       "status": "confirmed"
     },
@@ -1228,10 +1228,206 @@ window.NK_DATA = {
         "club": "HardrijVereniging Den Haag-Westland",
         "status": "confirmed"
       }
+    },
+    {
+      "at": "2026-12-26T20:20:55.011Z",
+      "type": "status",
+      "event": "allround",
+      "title": "Chris de Velde · Afmelding",
+      "detail": "Bevestigd → Afgemeld",
+      "participant": "Chris de Velde",
+      "before": {
+        "id": "6d57fa54-7f35-4185-9672-9feeb311dce0",
+        "event": "allround",
+        "number": 75,
+        "name": "Chris de Velde",
+        "category": "HN2",
+        "reserve": null,
+        "club": "Hardrijders Club Heerenveen",
+        "status": "confirmed"
+      },
+      "after": {
+        "id": "6d57fa54-7f35-4185-9672-9feeb311dce0",
+        "event": "allround",
+        "number": 75,
+        "name": "Chris de Velde",
+        "category": "HN2",
+        "reserve": null,
+        "club": "Hardrijders Club Heerenveen",
+        "status": "withdrawn"
+      }
+    },
+    {
+      "at": "2026-12-26T20:20:55.011Z",
+      "type": "reserve",
+      "event": "allround",
+      "title": "Colin Breed · Reservepositie gewijzigd",
+      "detail": "Reserve 3 → Reserve 2",
+      "participant": "Colin Breed",
+      "before": {
+        "id": "eb921c50-9da7-4c99-aa7f-a6823f1e4ad4",
+        "event": "allround",
+        "number": 54,
+        "name": "Colin Breed",
+        "category": "HN1",
+        "reserve": 3,
+        "club": "Hardrijders Club Heerenveen",
+        "status": "confirmed"
+      },
+      "after": {
+        "id": "eb921c50-9da7-4c99-aa7f-a6823f1e4ad4",
+        "event": "allround",
+        "number": 54,
+        "name": "Colin Breed",
+        "category": "HN1",
+        "reserve": 2,
+        "club": "Hardrijders Club Heerenveen",
+        "status": "confirmed"
+      }
+    },
+    {
+      "at": "2026-12-26T20:20:55.011Z",
+      "type": "reserve",
+      "event": "allround",
+      "title": "Hidde Westra · Reservepositie gewijzigd",
+      "detail": "Reserve 6 → Reserve 5",
+      "participant": "Hidde Westra",
+      "before": {
+        "id": "417ce05e-1eac-479c-9c50-5717e3addca3",
+        "event": "allround",
+        "number": 76,
+        "name": "Hidde Westra",
+        "category": "HN4",
+        "reserve": 6,
+        "club": "Hardrijders Club Heerenveen",
+        "status": "confirmed"
+      },
+      "after": {
+        "id": "417ce05e-1eac-479c-9c50-5717e3addca3",
+        "event": "allround",
+        "number": 76,
+        "name": "Hidde Westra",
+        "category": "HN4",
+        "reserve": 5,
+        "club": "Hardrijders Club Heerenveen",
+        "status": "confirmed"
+      }
+    },
+    {
+      "at": "2026-12-26T20:20:55.011Z",
+      "type": "reserve",
+      "event": "allround",
+      "title": "Jasper Tinga · Reservepositie gewijzigd",
+      "detail": "Reserve 2 → Reserve 1",
+      "participant": "Jasper Tinga",
+      "before": {
+        "id": "c91d79bc-6110-437b-aef1-8d8c9cf66e65",
+        "event": "allround",
+        "number": 73,
+        "name": "Jasper Tinga",
+        "category": "HN4",
+        "reserve": 2,
+        "club": "Schaats Training Bolsward",
+        "status": "confirmed"
+      },
+      "after": {
+        "id": "c91d79bc-6110-437b-aef1-8d8c9cf66e65",
+        "event": "allround",
+        "number": 73,
+        "name": "Jasper Tinga",
+        "category": "HN4",
+        "reserve": 1,
+        "club": "Schaats Training Bolsward",
+        "status": "confirmed"
+      }
+    },
+    {
+      "at": "2026-12-26T20:20:55.011Z",
+      "type": "reserve",
+      "event": "allround",
+      "title": "Mika Kolder · Reservepositie gewijzigd",
+      "detail": "Reserve 4 → Reserve 3",
+      "participant": "Mika Kolder",
+      "before": {
+        "id": "4271e8ff-97eb-42cf-8f5d-581074bbf6af",
+        "event": "allround",
+        "number": 61,
+        "name": "Mika Kolder",
+        "category": "HN2",
+        "reserve": 4,
+        "club": "STC Rutten",
+        "status": "confirmed"
+      },
+      "after": {
+        "id": "4271e8ff-97eb-42cf-8f5d-581074bbf6af",
+        "event": "allround",
+        "number": 61,
+        "name": "Mika Kolder",
+        "category": "HN2",
+        "reserve": 3,
+        "club": "STC Rutten",
+        "status": "confirmed"
+      }
+    },
+    {
+      "at": "2026-12-26T20:20:55.011Z",
+      "type": "reserve",
+      "event": "allround",
+      "title": "Robbert-Jan van Hardeveld · Reservepositie gewijzigd",
+      "detail": "Reserve 5 → Reserve 4",
+      "participant": "Robbert-Jan van Hardeveld",
+      "before": {
+        "id": "234e7453-4a16-422c-8218-c87fba69e6d1",
+        "event": "allround",
+        "number": 58,
+        "name": "Robbert-Jan van Hardeveld",
+        "category": "HN2",
+        "reserve": 5,
+        "club": "S.T.D. Sint Nicolaasga",
+        "status": "confirmed"
+      },
+      "after": {
+        "id": "234e7453-4a16-422c-8218-c87fba69e6d1",
+        "event": "allround",
+        "number": 58,
+        "name": "Robbert-Jan van Hardeveld",
+        "category": "HN2",
+        "reserve": 4,
+        "club": "S.T.D. Sint Nicolaasga",
+        "status": "confirmed"
+      }
+    },
+    {
+      "at": "2026-12-26T20:20:55.011Z",
+      "type": "reserve",
+      "event": "allround",
+      "title": "Ties van Seumeren · Doorgeschoven naar deelnemer",
+      "detail": "Reserve 1 → Deelnemer",
+      "participant": "Ties van Seumeren",
+      "before": {
+        "id": "78908d78-5d06-4576-884a-6e2a1d137ec8",
+        "event": "allround",
+        "number": 66,
+        "name": "Ties van Seumeren",
+        "category": "HN3",
+        "reserve": 1,
+        "club": "Schaatsvereniging Utrecht",
+        "status": "confirmed"
+      },
+      "after": {
+        "id": "78908d78-5d06-4576-884a-6e2a1d137ec8",
+        "event": "allround",
+        "number": 66,
+        "name": "Ties van Seumeren",
+        "category": "HN3",
+        "reserve": null,
+        "club": "Schaatsvereniging Utrecht",
+        "status": "confirmed"
+      }
     }
   ],
   "monitor": {
-    "lastAttempt": "2026-12-26T16:40:38.338Z",
+    "lastAttempt": "2026-12-26T20:20:55.011Z",
     "status": "ok",
     "message": "Beide bronlijsten tweemaal gelijk uitgelezen.",
     "intervalMinutes": 5
